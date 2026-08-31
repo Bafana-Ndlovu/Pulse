@@ -5,6 +5,7 @@ weather at the locations of the biggest ones. Live data, stored in Supabase,
 read by a page that has no login.
 
 **Data sources** (both free, neither needs an account):
+deploy:https://pulse-flame-nu.vercel.app/ 
 
 | Source | What it gives us |
 |---|---|
