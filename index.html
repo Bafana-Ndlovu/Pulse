@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse — a live world snapshot</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div>
+          <h1>Pulse</h1>
+          <p class="tagline">
+            Every earthquake recorded on Earth in the last 24 hours, and the weather
+            where the biggest ones struck.
+          </p>
+        </div>
+        <div class="sources">
+          <span>USGS Earthquake API</span>
+          <span>Open-Meteo</span>
+        </div>
+      </header>
+
+      <div id="mode-banner" class="banner" hidden></div>
+
+      <section class="stats" id="stats" aria-label="Summary"></section>
+
+      <section class="controls" aria-label="Filters">
+        <div class="control control--wide">
+          <label for="magnitude">
+            Minimum magnitude
+            <output id="magnitude-value" for="magnitude">any</output>
+          </label>
+          <input type="range" id="magnitude" min="0" max="7" step="0.5" value="0" />
+        </div>
+
+        <div class="control">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="recent">Most recent</option>
+            <option value="strongest">Strongest</option>
+            <option value="deepest">Deepest</option>
+            <option value="shallowest">Shallowest</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="search">Place contains</label>
+          <input type="search" id="search" placeholder="Japan, Chile, Alaska…" />
+        </div>
+
+        <div class="control control--checks">
+          <label class="check">
+            <input type="checkbox" id="quakes-only" checked />
+            Earthquakes only
+          </label>
+          <label class="check">
+            <input type="checkbox" id="tsunami-only" />
+            Tsunami flag
+          </label>
+        </div>
+      </section>
+
+      <p id="result-count" class="result-count" role="status"></p>
+
+      <main id="board" class="board" aria-live="polite"></main>
+
+      <footer class="footer">
+        <p>
+          Data from the
+          <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php" target="_blank" rel="noreferrer">USGS Earthquake API</a>
+          and <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>.
+          Both are free and need no account. Stored in Supabase, read with the
+          anon key over row-level security — no login required, and no writes
+          from the browser.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
